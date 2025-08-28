@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart'; // j'importe ma page d'accueil
+import 'home_page.dart';
 
+// entrée de l’app
 void main() {
-  runApp(HabiTrack()); // je lance mon app
+  // je lance l’application Flutter
+  runApp(const HabiTrackApp());
 }
 
-// widget principal de l'app
-class HabiTrack extends StatelessWidget {
+// MaterialApp de base
+class HabiTrackApp extends StatelessWidget {
+  const HabiTrackApp({super.key});
+
   @override
   Widget build(BuildContext context) {
+    // thème simple avec du violet
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // j'enlève le bandeau debug
-      title: 'HabiTrack', // nom de l'app
+      debugShowCheckedModeBanner: false, // j’enlève le banner
+      title: 'HabiTrack',
       theme: ThemeData(
-        primarySwatch: Colors.purple, // je mets violet comme couleur principale
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true, // nouveau style
       ),
-      home: HomePage(), // la page de démarrage sera HomePage
+      home: const HomePage(), // écran d’accueil
     );
   }
 }
